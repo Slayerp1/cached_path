@@ -283,9 +283,10 @@ def cached_path(
                             try:
                                 tar_file.extractall(tmp_extraction_dir, filter="data")
                             except tarfile.FilterError as exc:
+                                # The filter also refuses special files and unsafe modes,
+                                # so its own message says which rule the archive broke.
                                 raise ValueError(
-                                    f"Tar file {file_path} is trying to create a file outside of "
-                                    f"its extraction directory: {exc}"
+                                    f"Tar file {file_path} was refused by the tarfile data filter: {exc}"
                                 ) from exc
                         else:
                             tar_file.extractall(tmp_extraction_dir)
